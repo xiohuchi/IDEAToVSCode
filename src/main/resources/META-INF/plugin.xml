@@ -1,6 +1,6 @@
 <idea-plugin>
     <id>com.github.xiohuchi.ideatovscode</id>
-    <name>IDEA to VS Code</name>
+    <name>OpenToVSCode</name>
     <vendor>xiohuchi</vendor>
 
     <description><![CDATA[
@@ -34,7 +34,7 @@
                 parentId="tools"
                 instance="com.github.xiohuchi.ideatovscode.config.VSCodeSettingsConfigurable"
                 id="com.github.xiohuchi.ideatovscode.settings"
-                displayName="IDEA to VS Code"/>
+                displayName="OpenToVSCode"/>
 
         <notificationGroup id="VS Code Launcher" displayType="BALLOON"/>
     </extensions>
