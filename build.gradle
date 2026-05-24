@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.17.4'
+}
+
+group = pluginGroup
+version = pluginVersion
+
+repositories {
+    maven { url 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+intellij {
+    version = platformVersion
+    type = platformType
+    updateSinceUntilBuild = false
+}
+
+tasks {
+    patchPluginXml {
+        sinceBuild = "232"
+    }
+
+    buildSearchableOptions {
+        enabled = false
+    }
+}

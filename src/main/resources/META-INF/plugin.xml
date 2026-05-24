@@ -1,0 +1,62 @@
+<idea-plugin>
+    <id>com.github.xiohuchi.ideatovscode</id>
+    <name>IDEA to VS Code</name>
+    <vendor>xiohuchi</vendor>
+
+    <description><![CDATA[
+        Open files and projects from IntelliJ in VS Code (or compatible editors like Cursor, Qoder, VS Code Insiders).
+        <ul>
+            <li>Open the current file at the exact cursor position (line and column) in VS Code</li>
+            <li>Open the entire project directory in VS Code</li>
+            <li>Supports right-click context menu, toolbar button, and keyboard shortcuts</li>
+            <li>Configurable executable path for any VS Code-compatible editor</li>
+        </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <b>1.0.0</b>
+        <ul>
+            <li>Initial release</li>
+            <li>Open current file in VS Code at cursor position</li>
+            <li>Open project directory in VS Code</li>
+            <li>Configurable VS Code executable path</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+                serviceInterface="com.github.xiohuchi.ideatovscode.config.VSCodeSettings"
+                serviceImplementation="com.github.xiohuchi.ideatovscode.config.VSCodeSettings"/>
+
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.github.xiohuchi.ideatovscode.config.VSCodeSettingsConfigurable"
+                id="com.github.xiohuchi.ideatovscode.settings"
+                displayName="IDEA to VS Code"/>
+
+        <notificationGroup id="VS Code Launcher" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="com.github.xiohuchi.ideatovscode.OpenFileInVSCode"
+                class="com.github.xiohuchi.ideatovscode.action.OpenFileInVSCodeAction"
+                text="Open File in VS Code"
+                description="Opens the current file in VS Code at the cursor position"
+                icon="AllIcons.Actions.Menu_open">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt V"/>
+        </action>
+
+        <action id="com.github.xiohuchi.ideatovscode.OpenProjectInVSCode"
+                class="com.github.xiohuchi.ideatovscode.action.OpenProjectInVSCodeAction"
+                text="Open Project in VS Code"
+                description="Opens the current project directory in VS Code"
+                icon="AllIcons.Actions.Menu_open">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift V"/>
+        </action>
+    </actions>
+</idea-plugin>
